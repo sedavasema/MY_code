@@ -1,0 +1,15 @@
+{
+  "system": {
+    "pm_count": 8,
+    "vm_count": 20,
+    "file_count": 500
+  },
+  "algorithm": {
+    "max_iterations": 20,
+    "population_size": 30
+  },
+  "ui": {
+    "theme": "dark",
+    "language": "fa"
+  }
+}

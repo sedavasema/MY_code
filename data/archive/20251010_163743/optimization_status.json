@@ -1,0 +1,14 @@
+{
+  "algo": "aco",
+  "seed": 42,
+  "status": "completed",
+  "run_dir": "c:\\users\\sheikh\\dropbox\\edited_source_v1\\نوشتن پایان نامه به همراه کدها\\my_code\\experiments/experiment_results\\20251010_163036",
+  "completed_at": "2025-10-10T16:37:43.917557",
+  "metrics": {
+    "total_cost": 1677.866138856846,
+    "energy_cost_total": 7941.956600156853,
+    "profit_total": 4868561.025551838,
+    "sla": 0.0,
+    "execution_time": 283.9128224849701
+  }
+}

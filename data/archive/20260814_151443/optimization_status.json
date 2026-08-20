@@ -1,0 +1,15 @@
+{
+  "algo": "nsga2",
+  "seed": 42,
+  "status": "completed",
+  "run_dir": "C:\\Users\\Amir\\Dropbox\\payan_name\\بازنگری با کلود\\MY_code\\experiments/experiment_results\\20260814_151353",
+  "completed_at": "2026-08-14T15:14:43.171373",
+  "summary": {
+    "front_size": 25,
+    "best_profit": 6184261.33730915,
+    "min_energy": 7937.3169390009925,
+    "min_slav": 0.021649305555555554,
+    "min_unavailability": 1.9211107849240001
+  },
+  "execution_time": 48.780597448349
+}

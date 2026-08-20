@@ -1,0 +1,14 @@
+{
+  "algorithm": "hybrid",
+  "metrics": {
+    "profit_total": 5209061.425469102,
+    "energy_cost_total": 8030.167580568309,
+    "total_cost": 1897.1299981530365,
+    "availability_weighted": null,
+    "energy_kwh_total": 8030.167580568309,
+    "carbon_footprint": 4400.531834151433,
+    "resource_efficiency": 0.5192024410774411,
+    "load_balancing": 0.48535480480834636,
+    "sustainability_score": 0.7899999999999999
+  }
+}

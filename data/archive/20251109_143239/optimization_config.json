@@ -1,0 +1,9 @@
+{
+  "pm_count": 8,
+  "vm_count": 100,
+  "customers": 30,
+  "population_size": 64,
+  "generations": 50,
+  "blocks": 500,
+  "replication_factor": 3
+}

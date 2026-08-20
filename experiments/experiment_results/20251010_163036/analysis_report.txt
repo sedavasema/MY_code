@@ -1,0 +1,15 @@
+گزارش تحلیلی نتایج اجرا
+مسیر اجرا: C:\Users\sheikh\Dropbox\edited_source_v1\نوشتن پایان نامه به همراه کدها\MY_code\experiments\experiment_results\20251010_163036
+
+خلاصه‌ی الگوریتم‌ها:
+- hybrid: هزینه=1897.1299981530365 | انرژی=8030.167580568309 | SLA=0.0 | سود=5209061.425469102 | زمان=62.31507849693298s
+- nsga2: هزینه=2427.175777734143 | انرژی=7705.454168846766 | SLA=0.0 | سود=4900529.165548795 | زمان=28.592260360717773s
+- pso: هزینه=9825.815833229604 | انرژی=4252.754499344552 | SLA=0.0 | سود=7590995.452524605 | زمان=52.59312868118286s
+- aco: هزینه=1677.866138856846 | انرژی=7941.956600156853 | SLA=0.0 | سود=4868561.025551838 | زمان=283.9128224849701s
+
+فایل‌های تولید شده:
+- comparison_chart.png: C:\Users\sheikh\Dropbox\edited_source_v1\نوشتن پایان نامه به همراه کدها\MY_code\experiments\experiment_results\20251010_163036\comparison_chart.png
+- energy_chart.png: C:\Users\sheikh\Dropbox\edited_source_v1\نوشتن پایان نامه به همراه کدها\MY_code\experiments\experiment_results\20251010_163036\energy_chart.png
+- profit_chart.png: C:\Users\sheikh\Dropbox\edited_source_v1\نوشتن پایان نامه به همراه کدها\MY_code\experiments\experiment_results\20251010_163036\profit_chart.png
+- sla_chart.png: C:\Users\sheikh\Dropbox\edited_source_v1\نوشتن پایان نامه به همراه کدها\MY_code\experiments\experiment_results\20251010_163036\sla_chart.png
+- convergence_chart.png: C:\Users\sheikh\Dropbox\edited_source_v1\نوشتن پایان نامه به همراه کدها\MY_code\experiments\experiment_results\20251010_163036\convergence_chart.png
