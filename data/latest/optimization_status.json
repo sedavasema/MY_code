@@ -1,15 +1,15 @@
 {
-  "algo": "nsga2",
+  "algo": "moaco",
   "seed": 42,
   "status": "completed",
-  "run_dir": "c:\\users\\amir\\dropbox\\payan_name\\بازنگری با کلود\\my_code\\experiments/experiment_results\\20260814_184609",
-  "completed_at": "2026-08-14T18:46:51.240273",
+  "run_dir": "c:\\Users\\sheikh\\Dropbox\\payan_name\\Claude\\MY_code\\experiments/experiment_results\\20260821_153820",
+  "completed_at": "2026-08-21T15:40:45.422446",
   "summary": {
-    "front_size": 25,
-    "best_profit": 6184261.33730915,
-    "min_energy": 7937.3169390009925,
-    "min_slav": 0.021649305555555554,
-    "min_unavailability": 1.9211107849240001
+    "front_size": 10,
+    "best_profit": 19367145.0,
+    "min_energy": 4533.0,
+    "min_slav": 0.9999999999999999,
+    "min_unavailability": 1.7053805096540002
   },
-  "execution_time": 41.39896750450134
+  "execution_time": 56.49986791610718
 }

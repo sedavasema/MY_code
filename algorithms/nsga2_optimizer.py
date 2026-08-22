@@ -43,7 +43,9 @@ class NSGA2Optimizer(BaseOptimizer):
     def __init__(self, system_model, **kwargs):
         super().__init__(system_model, **kwargs)
         self.population: List[Dict[str, List[int]]] = []
-
+        self.vmNumber = self.system.vm_count
+        self.pmNumber = self.system.pm_count
+        self.blockNumber = self.system.blocks
         # بارگذاری تنظیمات از kwargs با مقادیر پیش‌فرض امن
         config = kwargs.get("nsga2_cfg", {}) if isinstance(kwargs, dict) else {}
         self.NAPM_PHASE_RATIO = float(config.get("napm_phase_ratio", 0.35))
@@ -357,7 +359,7 @@ class NSGA2Optimizer(BaseOptimizer):
                     selected_for_full_eval.extend(random_indices)
 
                 full_fitness_values: Dict[int, Dict[str, Any]] = {
-                    i: self._flatten_eval(self.evaluate_fitness(current_population[i]))
+                    i: self._flatten_eval(calculate_fitness(self.system,current_population[i]))
                     for i in selected_for_full_eval
                 }
 
@@ -371,7 +373,7 @@ class NSGA2Optimizer(BaseOptimizer):
                 fitness_values = [full_fitness_values.get(i, worst_possible_fitness) for i in range(len(current_population))]
             else:
                 # فاز اصلی: ارزیابی کامل برای همه
-                fitness_values = [self._flatten_eval(self.evaluate_fitness(ind)) for ind in current_population]
+                fitness_values = [self._flatten_eval(calculate_fitness(self.system, ind)) for ind in current_population]
 
             # --- انتخاب و تولید نسل بعد ---
             selected_parents = self.nsga2_selection(current_population, fitness_values)
@@ -401,7 +403,7 @@ class NSGA2Optimizer(BaseOptimizer):
                 logger.info(f"[Gen {generation}] best_profit={best_profit_now:.4f}")
 
         # --- ارزیابی نهایی و استخراج جبهه پارتو ---
-        final_fitness_values = [self._flatten_eval(self.evaluate_fitness(ind)) for ind in current_population]
+        final_fitness_values = [self._flatten_eval(calculate_fitness(self.system, ind)) for ind in current_population]
         fronts = self.fast_non_dominated_sort(final_fitness_values)
         pareto_front_indices = fronts[0] if fronts else list(range(len(current_population)))
 

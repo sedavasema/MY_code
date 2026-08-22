@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional
 @dataclass
 class SystemConfig:
     """تنظیمات مربوط به هسته سیستم و سناریوی شبیه‌سازی."""
-    pm_count: int = 48
+    pm_count: int = 15
     vm_count: int = 240
     customers: int = 24
     blocks: int = 600
@@ -67,21 +67,37 @@ class AlgorithmConfig:
         "mutation_rate_block": 0.08,
         "random_seed": 2025,
     })
+    nsga3: Dict[str, Any] = field(default_factory=lambda: {
+        "population_size": 80,
+        "max_generations": 120,
+        "napm_phase_ratio": 0.35,
+        "napm_topk_ratio": 0.50,
+        "napm_random_keep": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate_vm": 0.10,
+        "mutation_rate_vmtype": 0.05,
+        "mutation_rate_block": 0.08,
+        "random_seed": 2025,
+        "num_partitions": 12  # این پارامتر جدید برای نقاط مرجع NSGA-III است
+    })
     pso: Dict[str, Any] = field(default_factory=lambda: {
         "swarm_size": 60,
-        "max_iterations": 200,
-        "inertia": 0.72,
-        "c1": 1.35,
-        "c2": 1.35,
+        "max_iterations": 120,
+        "inertia": 0.4,
+        "c1": 2,
+        "c2": 2,
         "random_seed": 2025,
+        "archive_limit": 100    # حداکثر اندازه آرشیو پارتو
     })
     aco: Dict[str, Any] = field(default_factory=lambda: {
         "ants": 50,
-        "max_iterations": 150,
-        "alpha": 1.0,
-        "beta": 3.0,
-        "rho": 0.5,
+        "max_iterations": 120,  # بهتر است با بقیه الگوریتم‌ها برابر باشد (120)
+        "alpha": 1.0,           # وزن فرومون
+        "beta": 3.0,           # وزن هیوریستیک
+        "rho": 0.5,            # نرخ تبخیر فرومون
+        "q": 1.0,             # ضریب فرومون ریخته‌شده
         "random_seed": 2025,
+        "archive_limit": 100   # حداکثر اندازه آرشیو پارتو
     })
     hybrid: Dict[str, Any] = field(default_factory=lambda: {
         "enable": True,

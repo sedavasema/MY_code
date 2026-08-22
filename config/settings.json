@@ -1,12 +1,12 @@
 {
   "system": {
-    "pm_count": 8,
-    "vm_count": 20,
-    "file_count": 500
+    "pm_count": 22,
+    "vm_count": 200,
+    "file_count": 600
   },
   "algorithm": {
-    "max_iterations": 20,
-    "population_size": 30
+    "max_iterations": 120,
+    "population_size": 80
   },
   "ui": {
     "theme": "dark",

@@ -1,0 +1,38 @@
+{
+  "algorithms": [
+    "nsga2",
+    "nsga3",
+    "mopso",
+    "moaco"
+  ],
+  "metrics": {
+    "nsga2": {
+      "front_size": 9,
+      "best_profit": 19097065.0,
+      "min_energy": 4224.487667783102,
+      "min_slav": 0.8006666666666666,
+      "min_unavailability": 1.861514457623
+    },
+    "nsga3": {
+      "front_size": 9,
+      "best_profit": 19154105.0,
+      "min_energy": 4242.3304832310305,
+      "min_slav": 0.8005,
+      "min_unavailability": 1.8347082967100004
+    },
+    "mopso": {
+      "front_size": 6,
+      "best_profit": 19070110.0,
+      "min_energy": 4348.072581753773,
+      "min_slav": 0.867,
+      "min_unavailability": 1.8140372033740004
+    },
+    "moaco": {
+      "front_size": 10,
+      "best_profit": 19367145.0,
+      "min_energy": 4533.0,
+      "min_slav": 0.9999999999999999,
+      "min_unavailability": 1.7053805096540002
+    }
+  }
+}

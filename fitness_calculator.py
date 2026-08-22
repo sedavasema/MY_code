@@ -182,7 +182,10 @@ class FitnessCalculator:
         for pm_idx in vm_allocation:
             pm_usage[pm_idx] = pm_usage.get(pm_idx, 0) + 1
 
-        pm_util: Dict[int, float] = {}
+        # ایجاد یک لیست از استفاده CPU برای "تمام" سرورها (حتی خاموش‌ها=0)
+        pm_count = len(getattr(self.system, "pmDefinition", []))
+        pm_util_list: List[float] = [0.0] * pm_count
+        
         pm_defs = getattr(self.system, "pmDefinition", [])
         for pm_idx, count in pm_usage.items():
             if 0 <= pm_idx < len(pm_defs):
@@ -190,24 +193,25 @@ class FitnessCalculator:
                 util = min(1.0, count / max(1.0, cap))
                 power = self.system.calculate_pm_power(pm_idx, util) if hasattr(self.system, 'calculate_pm_power') else 100.0 + 200.0 * (util ** 1.2)
                 total_energy += power
-                pm_util[pm_idx] = util
-        return total_energy, pm_util
+                pm_util_list[pm_idx] = util # ذخیره استفاده CPU در لیست
+                
+        return total_energy, pm_util_list
 
-    def _calculate_slav(self, pm_util: Dict[int, float], total_energy: float) -> Dict[str, float]:
-        try:
-            sla_metrics = compute_otf_pdm_slav_esv(
-                pm_util_history=pm_util,
-                pm_capacity_threshold=float(getattr(self.system, "SLA_OVERLOAD_THRESHOLD", 0.90)),
-                energy_kwh_total=total_energy,
-                migration_time_s=float(getattr(self.system, "SLA_MIGRATION_TIME_S", 3.0)),
-                expected_migrations_per_overload=float(getattr(self.system, "SLA_EXPECTED_MIG_PER_OVERLOAD", 1.0)),
-                horizon_s=float(getattr(self.system, "SLA_HORIZON_S", 3600.0)),
-                sample_interval_s=float(getattr(self.system, "SAMPLE_INTERVAL_S", 1.0)),
-            )
-        except Exception as e:
-            warnings.warn(f"SLA metrics calculation failed: {e}. Using defaults.")
-            sla_metrics = {"OTF": 0.0, "PDM": 0.0, "SLAV": 0.0, "ESV": 0.0}
-        return sla_metrics
+    def _calculate_slav(self, pm_util_list: List[float], total_energy: float) -> Dict[str, float]:
+            try:
+                sla_metrics = compute_otf_pdm_slav_esv(
+                    pm_util_history=pm_util_list, # حالا یک لیست پاس می‌دهیم نه دیکشنری
+                    pm_capacity_threshold=float(getattr(self.system, "SLA_OVERLOAD_THRESHOLD", 0.90)),
+                    energy_kwh_total=total_energy,
+                    migration_time_s=float(getattr(self.system, "SLA_MIGRATION_TIME_S", 3.0)),
+                    expected_migrations_per_overload=float(getattr(self.system, "SLA_EXPECTED_MIG_PER_OVERLOAD", 1.0)),
+                    horizon_s=float(getattr(self.system, "SLA_HORIZON_S", 3600.0)),
+                    sample_interval_s=float(getattr(self.system, "SAMPLE_INTERVAL_S", 1.0)),
+                )
+            except Exception as e:
+                warnings.warn(f"SLA metrics calculation failed: {e}. Using defaults.")
+                sla_metrics = {"OTF": 0.0, "PDM": 0.0, "SLAV": 0.0, "ESV": 0.0}
+            return sla_metrics
 
     def _calculate_network_and_migration_costs(self, vm_allocation: List[int], prev_hosts: Optional[List[int]]) -> Tuple[float, int, float]:
         if len(vm_allocation) < 2:

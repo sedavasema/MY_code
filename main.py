@@ -26,14 +26,13 @@ RESULTS_BASE = os.path.join(ROOT, S.settings.EXPERIMENTS.save_path)
 # --- نگاشت ماژول/کلاس الگوریتم‌ها ---
 ALGO_MAP: Dict[str, Tuple[str, str]] = {
     "nsga2": ("algorithms.nsga2_optimizer", "NSGA2Optimizer"),
-    # --- موقتاً غیرفعال: در انتظار شواهد تجربی Gate-2 (ablation) ---
-    # "hybrid": ("algorithms.hybrid_nsga2_pso_aco_optimizer", "HybridNSGA2_PSO_ACO"),
-    # "pso":    ("algorithms.enhanced_pso_optimizer",        "EnhancedPSO"),
-    # "aco":    ("algorithms.aco_optimizer",                 "AdvancedACO"),
+    "nsga3": ("algorithms.nsga3_optimizer", "NSGA3Optimizer"),
+    "mopso": ("algorithms.mopso_optimizer", "MOPSOOptimizer"),
+    "moaco": ("algorithms.moaco_optimizer", "MOACOOptimizer"), 
 }
 
 # --- ترتیب اجرای الگوریتم‌ها ---
-RUN_ORDER = ["nsga2"]
+RUN_ORDER = ["nsga2", "nsga3", "mopso", "moaco"]
 
 
 def import_optimizer(algo_name: str):
@@ -112,7 +111,11 @@ def run_one_algorithm(algo_name: str, config: Dict[str, Any], out_dir: str, seed
     system = create_system_model(config)
     Optimizer = import_optimizer(algo_name)
 
-    algo_cfg_key = {"nsga2": "nsga2"}.get(algo_name, algo_name)
+    algo_cfg_key = {"nsga2": "nsga2",
+                    "nsga3": "nsga3",
+                    "mopso": "pso",
+                    "moaco": "aco"
+                    }.get(algo_name, algo_name)
     algo_kwargs = getattr(S.settings.ALGORITHMS, algo_cfg_key, {}) if hasattr(S.settings.ALGORITHMS, algo_cfg_key) else {}
     optimizer = Optimizer(system, seed=seed, **{f"{algo_cfg_key}_cfg": algo_kwargs})
 

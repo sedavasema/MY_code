@@ -1,0 +1,15 @@
+{
+  "algo": "moaco",
+  "seed": 42,
+  "status": "completed",
+  "run_dir": "c:\\Users\\sheikh\\Dropbox\\payan_name\\Claude\\MY_code\\experiments/experiment_results\\20260821_153820",
+  "completed_at": "2026-08-21T15:40:45.422446",
+  "summary": {
+    "front_size": 10,
+    "best_profit": 19367145.0,
+    "min_energy": 4533.0,
+    "min_slav": 0.9999999999999999,
+    "min_unavailability": 1.7053805096540002
+  },
+  "execution_time": 56.49986791610718
+}

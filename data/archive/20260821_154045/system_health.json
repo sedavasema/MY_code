@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-08-21T15:40:45.423185",
+  "active_pms": 15,
+  "carbon_footprint": 2484.084,
+  "sla_info": {
+    "OTF": 1.0,
+    "PDM": 0.0008333333333333334,
+    "SLAV": 0.9999999999999999,
+    "ESV": 4532.999999999999,
+    "overload_events": 1.0,
+    "pm_count": 1.0,
+    "time_steps": 15.0,
+    "total_samples": 15.0,
+    "capacity_threshold": 0.9,
+    "horizon_s": 3600.0,
+    "migration_time_s": 3.0,
+    "expected_migrations_per_overload": 1.0
+  }
+}

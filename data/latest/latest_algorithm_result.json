@@ -1,11 +1,11 @@
 {
-  "algorithm": "nsga2",
+  "algorithm": "moaco",
   "summary": {
-    "front_size": 25,
-    "best_profit": 6184261.33730915,
-    "min_energy": 7937.3169390009925,
-    "min_slav": 0.021649305555555554,
-    "min_unavailability": 1.9211107849240001
+    "front_size": 10,
+    "best_profit": 19367145.0,
+    "min_energy": 4533.0,
+    "min_slav": 0.9999999999999999,
+    "min_unavailability": 1.7053805096540002
   },
-  "pareto_front_size": 25
+  "pareto_front_size": 10
 }
